@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}Painel Admin{% endblock %}
+
+{% block conteudo %}
+<h1>Painel Admin</h1>
+<a href="{{ url_for('admin_novo_item') }}">+ Novo item</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Título</th>
+        <th>Descrição</th>
+        <th>Ações</th>
+    </tr>
+    {% for item in itens %}
+    <tr>
+        <td>{{ item.titulo }}</td>
+        <td>{{ item.descricao }}</td>
+        <td>
+            <a href="{{ url_for('admin_editar_item', item_id=item.id) }}">Editar</a>
+            <form method="POST" action="{{ url_for('admin_excluir_item', item_id=item.id) }}" style="display:inline">
+                <button type="submit" onclick="return confirm('Excluir este item?')">Excluir</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}

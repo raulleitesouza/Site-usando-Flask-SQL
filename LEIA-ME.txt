@@ -1,0 +1,54 @@
+COMO RODAR O PROJETO
+=====================
+
+1) Instale as dependências (dentro da pasta do projeto):
+
+   pip install -r requirements.txt
+
+2) Crie o banco de dados e o admin padrão:
+
+   flask --app app init-db
+
+   Isso cria o arquivo instance/banco.db e um admin com:
+     usuário: admin
+     senha:   mude-esta-senha
+   (troque essa senha depois, veja abaixo)
+
+3) Rode o site:
+
+   flask --app app run --debug
+
+   Depois abra no navegador: http://127.0.0.1:5000
+
+ESTRUTURA DO PROJETO
+=====================
+app.py           -> rotas do site e do admin (a "lógica")
+models.py        -> tabelas do banco de dados (Admin e Item)
+config.py        -> configurações (banco de dados, chave secreta)
+templates/       -> páginas HTML
+static/css/      -> estilo visual
+
+COMO TROCAR A SENHA DO ADMIN
+=============================
+Abra um terminal Python na pasta do projeto e rode:
+
+   from app import app
+   from models import db, Admin
+   with app.app_context():
+       admin = Admin.query.filter_by(username="admin").first()
+       admin.set_senha("sua-nova-senha")
+       db.session.commit()
+
+COMO ADICIONAR MAIS CAMPOS/TABELAS
+====================================
+- Edite models.py para adicionar novas colunas ou novas classes (tabelas).
+- Depois rode "flask --app app init-db" de novo (ou apague o banco.db
+  e recrie, se estiver só testando).
+- Crie as rotas correspondentes em app.py e os templates em templates/.
+
+PRÓXIMOS PASSOS SUGERIDOS
+============================
+- Trocar SQLite por PostgreSQL/MySQL (só muda a linha SQLALCHEMY_DATABASE_URI
+  em config.py) quando for para produção.
+- Adicionar upload de imagens para os itens.
+- Deploy: Render, Railway, PythonAnywhere ou uma VPS com Gunicorn + Nginx.

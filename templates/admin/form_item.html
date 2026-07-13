@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block titulo %}{{ "Editar item" if item else "Novo item" }}{% endblock %}
+
+{% block conteudo %}
+<h1>{{ "Editar item" if item else "Novo item" }}</h1>
+<form method="POST">
+    <label>Título:</label>
+    <input type="text" name="titulo" value="{{ item.titulo if item else '' }}" required>
+
+    <label>Descrição:</label>
+    <textarea name="descricao">{{ item.descricao if item else '' }}</textarea>
+
+    <button type="submit">Salvar</button>
+</form>
+{% endblock %}

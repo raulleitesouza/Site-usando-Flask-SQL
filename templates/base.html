@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titulo %}Meu Site{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="{{ url_for('index') }}">Início</a>
+            {% if current_user.is_authenticated %}
+                <a href="{{ url_for('admin_dashboard') }}">Painel Admin</a>
+                <a href="{{ url_for('logout') }}">Sair</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login Admin</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main>
+        {% with mensagens = get_flashed_messages() %}
+            {% if mensagens %}
+                <ul class="flash">
+                {% for m in mensagens %}
+                    <li>{{ m }}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endwith %}
+
+        {% block conteudo %}{% endblock %}
+    </main>
+</body>
+</html>
